@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="./bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="./bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>
+    <script src="../lk.js"></script>
+    <style>
+      .imge {
+        background-image: url(./bg-masthead.jpg);
+        width: 100vw;
+        height: 100vh;
+        background-size: cover;
+      }
+      .imgeee {
+        background-image: url(./bg-callout.jpg);
+        width: 100vw;
+        height: 100vh;
+        background-size: cover;
+      }
+      .first {
+        background-image: url(./portfolio-1.jpg);
+        background-size: cover;
+        background-repeat: no-repeat;
+        /* width: 400px; */
+        height: 300px;
+        transition: transform 1.5s ease;
+      }
+      .second{
+        background-image: url(./portfolio-2.jpg);
+        background-size: cover;
+        background-repeat: no-repeat;
+        /* width: 400px; */
+        height: 300px;
+        transition: transform 1.5s ease;}
+      .first:hover {
+        scale: 0.8;
+      }
+      .second:hover {
+        scale: 0.8;
+      }
+      .third{
+        background-image: url(./portfolio-3.jpg);
+        background-size: cover;
+        background-repeat: no-repeat;
+        /* width: 400px; */
+        height: 300px;
+        transition: transform 1.5s ease;
+      }
+      .third:hover {
+        scale: 0.8;
+      }
+     .forth{
+        background-image: url(./portfolio-4.jpg);
+        background-size: cover;
+        background-repeat: no-repeat;
+        /* width: 400px; */
+        height: 300px;
+        transition: transform 1.5s ease;
+      }
+      .forth:hover {
+        scale: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <div
+        class="imge d-flex flex-column align-items-center justify-content-center text-center"
+      >
+        <h2 class="fw-bold fst-italic display-1 pt-lg-5">Stylish Portfolio</h2>
+        <h5 class="mb-5 fs-4">A Free Bootstrap Theme by Start Bootstrap</h5>
+        <button class="rounded-3 btn text-bg-primary btn-lg px-3 py-3">
+          find Out More
+        </button>
+      </div>
+    </section>
+
+
+    <!-- <section>
+      <div
+        class="mySidebar"
+        tabindex="-1"
+        id="offcanvas"
+        aria-labelledby="offcanvasLabel"
+      >
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="offcanvasLabel">Offcanvas</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          ></button>
+        </div>  
+        <div class="offcanvas-body">
+         <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#mySidebar">
+          افتح القائمة
+         </button>
+        </div>
+      </div>
+    </section> -->
+
+    
+      <p class="pb-5 pt-5"></p>
+      <div class="container d-flex flex-column text-center align-items-center">
+        <h2 class="fw-bold mb-4">
+          Stylish Portfolio is the perfect theme for your next project!
+        </h2>
+        <h6 class="fw-light mb-4 pb-5">
+          This theme features a flexible, UX friendly sidebar menu and stock
+          photos from our friends at Unsplash!
+        </h6>
+        <button class="bg-black text-light px-3 py-3 rounded-3">
+          What We Offer
+        </button>
+        <p class="pb-5 pt-4"></p>
+      </div>
+    </section>
+
+    <section class="bg-info text-white py-5 text-center">
+      <div class="text-center align-items-center">
+        <p class="text-warning pt-5">Services</p>
+        <h1 class="fw-bold pb-5">What We Offer</h1>
+      </div>
+      <!-- <div class="row g-4"> -->
+      <div class="row">
+        <div class="col-md-3 d-flex flex-column align-items-center">
+          <div
+            class="bg-white rounded-circle d-flex text-info align-items-center justify-content-center text-center"
+            style="width: 70px; height: 70px"
+          >
+            <i class="fa-solid fa-mobile-screen-button fa-2x"> </i>
+          </div>
+          <h2 class="pb-1">Responsive</h2>
+          <h5 class="fw-light">Looks great on any screen size!</h5>
+        </div>
+        <div class="col-md-3 d-flex flex-column align-items-center">
+          <div
+            class="bg-white rounded-circle d-flex text-info align-items-center justify-content-center text-center"
+            style="width: 70px; height: 70px"
+          >
+            <i class="fa-solid fa-pencil fa-2x"></i>
+          </div>
+          <h2 class="pb-1">Redesigned</h2>
+          <h5 class="fw-light">Freshly redesigned for Bootstrap 5.</h5>
+        </div>
+        <div class="col-md-3 d-flex flex-column align-items-center">
+          <div
+            class="bg-white rounded-circle d-flex text-info align-items-center justify-content-center text-center"
+            style="width: 70px; height: 70px"
+          >
+            <i class="fa-regular fa-thumbs-down fa-2x"></i>
+          </div>
+          <h2 class="pb-1">Favorited</h2>
+          <h5 class="fw-light">Millions of users Start Bootstrap!</h5>
+        </div>
+        <div class="col-md-3 d-flex flex-column align-items-center">
+          <div
+            class="bg-white rounded-circle d-flex text-info align-items-center justify-content-center text-center"
+            style="width: 70px; height: 70px"
+          >
+            <i class="fa-brands fa-blackberry fa-2x"></i>
+          </div>
+          <h2 class="pb-1">Question</h2>
+          <h5 class="fw-light pb-5">I mustache you a question...</h5>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div
+        class="imgeee d-flex flex-column align-items-center justify-content-center text-center"
+      >
+        <h2 class="pb-5 fw-bolder fst-italic display-1 pt-lg-5">
+          Welcome to your <br />
+          next website!
+        </h2>
+        <button class="rounded-3 btn text-bg-primary btn-lg px-3 py-3">
+          Download Now!
+        </button>
+      </div>
+    </section>
+
+    <section class="container ">
+      <div
+        class="d-flex pt-5 pb-5 flex-column align-items-center justify-content-center"
+      >
+        <p class="fs-3 text-warning">Portfolio</p>
+        <h1 class="fw-bolder display-3">Recent Projects</h1>
+      </div>
+
+     <nav class="row pb-5 justify-content-center g-0">
+       <div
+        class="first col-6 ps-3 position-relative justify-content-end text-start  text-white  d-flex flex-column "
+       >
+        <h6>stationary</h6>
+        <p>A yellow pensile with envopes on a clean , blue backdrop</p>
+      </div>
+
+      <div
+        class="second col-6 ps-3 justify-content-end position-relative  text-white  d-flex flex-column"
+      >
+        <h6>stationary</h6>
+        <p>A yellow pensile with envopes on a clean , blue backdrop</p>
+      </div>
+
+      <div
+        class="third col-6 ps-3 position-relative justify-content-end text-white d-flex flex-column"
+      >
+        <h6>stationary</h6>
+        <p>A yellow pensile with envopes on a clean , blue backdrop</p>
+      </div>
+
+      <div
+        class="forth ps-3 col-6 position-relative justify-content-end text-white  d-flex flex-column"
+      >
+        <h6>stationary</h6>
+        <p>A yellow pensile with envopes on a clean , blue backdrop</p>
+      </div>
+
+     </nav>
+    </section>
+
+    <section>
+      <div
+        class="d-flex flex-column text-white align-items-center pt-5 pb-5 bg-info"
+      >
+        <h1 class="fw-bold pb-5">
+          The buttons below are impossible to resist...
+        </h1>
+        <div>
+          <button class="rounded-3 btn bg-white text-black px-4 py-3">
+            Click Me!
+          </button>
+          <button class="rounded-3 btn bg-black text-white px-4 py-3">
+            Look at Me!
+          </button>
+          <p class="pb-5 pt-5"></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27593.474246129503!2d31.2246272!3d30.174729449999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14586b036db57631%3A0x9a6841dabf18bbf3!2sGhabour%20-%20Qaliuob%20Branch!5e0!3m2!1sen!2seg!4v1770729097014!5m2!1sen!2seg"
+          width="100%"
+          height="400px"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </section>
+
+    <section
+      class="d-flex flex-column align-items-center pt-5 pb-5 d-flex justify-content-center"
+    >
+      <div class="d-flex">
+        <div class="fa-2x d-flex flex-column align-items-center">
+          <div
+            class="bg-info rounded-circle d-flex justify-content-center align-items-center text-white"
+            style="width: 70px; height: 70px"
+          >
+            <i class="fa-brands fa-facebook-f"></i>
+          </div>
+        </div>
+
+        <div class="fa-2x d-flex flex-column align-items-center">
+          <div
+            class="bg-info rounded-circle d-flex justify-content-center align-items-center text-white"
+            style="width: 70px; height: 70px"
+          >
+            <i class="fa-brands fa-twitter"></i>
+          </div>
+        </div>
+
+        <div class="fa-2x d-flex flex-column align-items-center">
+          <div
+            class="bg-info rounded-circle d-flex justify-content-center align-items-center text-white"
+            style="width: 70px; height: 70px"
+          >
+            <i class="fa-brands fa-github"></i>
+          </div>
+        </div>
+      </div>
+      <div class="">
+        <p>Copyright © Your Website 2023</p>
+      </div>
+    </section>
+  </body>
+</html>

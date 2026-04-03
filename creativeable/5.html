@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="../bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.css"
+    />
+    <style>
+      body,
+      html {
+        overflow-x: hidden;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .image {
+        width: 100% !important;
+      }
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      .image {
+        background-image:
+          linear-gradient(
+            270deg,
+            rgba(0, 0, 0, 0.2) 0%,
+            rgba(0, 0, 0, 0.69) 65.78%,
+            rgba(0, 0, 0, 0.85) 100%
+          ),
+          url(./2e3148355fb298e3fbc35a8747abb2f1591b3289\ \(1\).jpg);
+
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 100vw;
+        height: 600px;
+        padding-top: 40px;
+      }
+      .nave {
+        position: absolute;
+        background-color: #675d5717;
+        display: flex;
+        align-items: center;
+      }
+      .word {
+        font-family: Dela Gothic One;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: All/fontSize Logo;
+        line-height: 100%;
+        width: 164px;
+        height: 36px;
+        color: #f97316;
+      }
+      .titel {
+        font-size: 22px;
+        line-height: 100%;
+        text: #f97316;
+      }
+      .img {
+        width: 470px;
+        height: 428px;
+        opacity: 1;
+        border-top-width: 24px;
+      }
+      .tite {
+        display: flex;
+        gap: 20px;
+      }
+      button {
+        margin-right: 0 !important;
+        margin-left: auto !important;
+      }
+      .BUTON {
+        background-color: transparent;
+        width: 700px;
+        height: 20px;
+        display: flex;
+        gap: 30px;
+      }
+      .card {
+        position: relative;
+        max-width: 369px;
+        max-height: 408px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 50px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 991px) {
+        .tite {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        .img {
+          width: 90% !important;
+          margin-bottom: 20px;
+        }
+        div[style*="width: 669px"] {
+          width: 100% !important;
+          max-width: 90%;
+          margin: 0 auto;
+        }
+        .nave p {
+          padding-left: 5px !important;
+          padding-right: 5px !important;
+          font-size: 14px;
+        }
+      }
+      .plur {
+        width: 555px;
+        height: 513px;
+        border-radius: 8px;
+      }
+      /* .about-section {
+        background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+        color: white;
+        padding: 60px;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+      } */
+
+      .titel {
+        font-size: 3rem;
+        margin-bottom: 30px;
+        color: #fff;
+      }
+
+      h4 {
+        color: #ff2a00;
+        font-weight: bold;
+        margin-top: 20px;
+      }
+
+      h6 {
+        line-height: 1.6;
+        color: #cccccc;
+        font-weight: normal;
+      }
+
+      .plur {
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 42, 0, 0.2);
+        filter: blur(80px);
+        z-index: 0;
+      }
+
+      .titel,
+      h4,
+      h6 {
+        position: relative;
+        z-index: 1;
+      }
+      body {
+        background-color: #f9f9f9;
+      }
+
+      .reviews-section {
+        padding: 60px 20px;
+        text-align: center;
+      }
+
+      .section-title {
+        color: #f26522;
+        font-size: 28px;
+        margin-bottom: 40px;
+        font-weight: 700;
+      }
+
+      .reviews-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .review-card {
+        background: white;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 25px;
+        width: 350px;
+        text-align: left;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+      }
+
+      .review-card h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+
+      .stars {
+        color: #ffcc00;
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+
+      .review-card p {
+        color: #555;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .main-footer {
+        background-color: #f2f2f2;
+        padding: 50px 20px;
+        margin-top: 50px;
+      }
+
+      .footer-grid {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: left;
+      }
+
+      .footer-col h4 {
+        font-size: 18px;
+        margin-bottom: 15px;
+        font-weight: 700;
+      }
+
+      .footer-col p {
+        font-size: 15px;
+        color: #333;
+        line-height: 1.8;
+      }
+
+      .center-col {
+        text-align: center;
+      }
+
+      .footer-logo {
+        color: #f26522;
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 5px;
+      }
+
+      .social-links {
+        margin-top: 20px;
+      }
+
+      .social-links a {
+        color: #333;
+        margin: 0 10px;
+        font-size: 18px;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .social-links a:hover {
+        color: #f26522;
+      }
+
+      @media (max-width: 768px) {
+        .footer-grid {
+          flex-direction: column;
+          text-align: center;
+          gap: 40px;
+        }
+
+        .review-card {
+          width: 100%;
+        }
+      }
+      .plurr {
+        box-shadow: 15px 20px 4px #f97316;
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <nav
+        class="nave pt-4 w-100 flex-nowrap position-absolute text-white pb-5"
+      >
+        <div class="d-flex align-items-center justify-content-between w-100">
+          <h3 class="word ps-lg-5 mb-0">CreatiVibe</h3>
+
+          <div class="d-flex justify-content-center flex-nowrap flex-grow-1">
+            <p class="mb-0 px-2 px-lg-4">About</p>
+            <p class="mb-0 px-2 px-lg-4">Services</p>
+            <p class="mb-0 px-2 px-lg-4">Offers</p>
+            <p class="mb-0 px-2 px-lg-4">Contact Us</p>
+          </div>
+
+          <div class="pe-lg-5">
+            <button
+              style="background-color: #f97316"
+              class="ms-auto py-2 px-3 rounded-3 d-flex justify-content-center align-items-center border-0"
+            >
+              Join Us Today
+            </button>
+          </div>
+        </div>
+      </nav>
+    </section>
+
+    <section class="image">
+      <div
+        class="ps-5 pt-5 d-flex flex-column"
+        style="background-color: #675d5717; max-width: 769px; height: 352px"
+      >
+        <h3 style="color: #f97316">
+          Empowering creativity, connections, and driving success—step into a
+          world where your ideas thrive.
+        </h3>
+        <p class="text-light">
+          At CREATIVIBE, we provide not just a place to work, but a place to
+          flourish. And innovation meets collaboration in a dynamic workspace
+          designed for the modern professional.
+        </p>
+        <p class="pt-4"></p>
+        <button
+          style="background-color: #f97316"
+          class="py-3 px-3 bg- rounded-3 d-flex text-start"
+        >
+          Join Us Today
+        </button>
+      </div>
+      <div class="d-flex justify-content-center">
+        <div
+          style="background-color: #675d5717; width: 380px; height: 162px"
+          class="text-start d-flex flex-column align-items-center justify-content-center text-light"
+        >
+          <h4 style="color: #f26522">Comprehensive Support</h4>
+          <h6>24/7 Access to the Heart of Collaboration</h6>
+        </div>
+        <div
+          style="background-color: #675d5717; width: 339px; height: 162px"
+          class="text-start d-flex flex-column align-items-center justify-content-center text-light"
+        >
+          <h4 style="color: #f26522">Speed Internet</h4>
+          <h6>High-Speed Internet & State-of-the-Art Facilities</h6>
+        </div>
+        <div
+          style="background-color: #675d5717; width: 339px; height: 162px"
+          class="text-start d-flex flex-column align-items-center justify-content-center text-light"
+        >
+          <h4 style="color: #f26522">Membership</h4>
+          <h6>Flexible Membership Plans to Suit Your Needs</h6>
+        </div>
+      </div>
+    </section>
+    <div>
+      <h3
+        style="
+          font-family: Poppins;
+          font-weight: 700;
+          font-style: Bold;
+          font-size: 22px;
+          line-height: 100%;
+          text-align: center;
+          color: #f97316;
+          padding-top: 40px;
+          padding-bottom: 40px;
+          background-color: white;
+          height: 80px;
+        "
+        class="pb-5"
+      >
+        From dedicated desks to private offices, find the space that fits your
+        work style.
+      </h3>
+    </div>
+
+    <!-- <section class="d-flex flex-column flex-wrap">
+      <div
+        class="d-flex pt-5 flex-column justify-content-center align-items-center pb-5"
+      >
+        <h2 style="color: #f26522" class="titel">Membership Plans</h2>
+        <h6 style="color: #918861" class="pb-5">
+          Access to a shared workspace where members can choose any available
+          desk.
+        </h6>
+      </div>
+      <div class="card pb-5">
+        <div class="card-body bg-white">
+          <div
+            class="d-flex text-center flex-column justify-item-center align-items-center"
+          >
+            <h5 class="card-title">Hot Desk Membership</h5>
+            <h6 class="card-subtitle mb-2 text-body-secondary">
+              Access to a shared workspace where members can choose any
+              available desk.
+            </h6>
+          </div>
+          <h6 class="pt-5 pb-5 text-center">
+            Access Hours:Monday to Friday,<br />
+            9 AM - 5 PM.
+          </h6>
+          <div class="d-flex flex-column align-item-center">
+            <p>✔️ High-speed Wi-Fi.</p>
+            <p>✔️ Access to communal areas (kitchen,lounge).</p>
+            <p>✔️ Printing and copying services.</p>
+            <p>✔️ Networking events and workshops.</p>
+          </div>
+          <h5
+            class="pt-5"
+            style="
+              color: #f26522;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+            "
+            class="fw-bolder"
+          >
+            Price: $200/month.
+          </h5>
+        </div>
+        <div class="card-body bg-white">
+          <div
+            class="d-flex text-center flex-column justify-item-center align-items-center"
+          >
+            <h5 class="card-title">Hot Desk Membership</h5>
+            <h6 class="card-subtitle mb-2 text-body-secondary">
+              Access to a shared workspace where members can choose any
+              available desk.
+            </h6>
+          </div>
+          <h6 class="pt-5 pb-5 text-center">
+            Access Hours:Monday to Friday ,<br />
+            9 AM - 5 PM.
+          </h6>
+          <div class="d-flex flex-column align-item-center">
+            <p>✔️ High-speed Wi-Fi.</p>
+            <p>✔️ Access to communal areas (kitchen,lounge).</p>
+            <p>✔️ Printing and copying services.</p>
+            <p>✔️ Networking events and workshops.</p>
+          </div>
+          <h5 style="color: #f26522" class="fw-bolder pt-5">
+            Price: $200/month.
+          </h5>
+        </div>
+        <div class="card-body bg-white">
+          <div
+            class="d-flex text-center flex-column justify-item-center align-items-center"
+          >
+            <h5 class="card-title">Hot Desk Membership</h5>
+            <h6 class="card-subtitle mb-2 text-body-secondary">
+              Access to a shared workspace where members can choose any
+              available desk.
+            </h6>
+          </div>
+          <h6 class="pt-5 pb-5 text-center">
+            Access Hours:Monday to Friday ,<br />
+            9 AM - 5 PM.
+          </h6>
+          <div class="d-flex flex-column align-item-center">
+            <p>✔️ High-speed Wi-Fi.</p>
+            <p>✔️ Access to communal areas (kitchen,lounge).</p>
+            <p>✔️ Printing and copying services.</p>
+            <p>✔️ Networking events and workshops.</p>
+          </div>
+          <h6 style="color: #f26522" class="fw-bolder pt-5">
+            Price: $200/month.
+          </h6>
+        </div>
+      </div>
+    </section> -->
+
+    <section class="container-fluid py-5">
+      <div class="text-center mb-5">
+        <h2 style="color: #f26522" class="fw-bold">Membership Plans</h2>
+        <h6 style="color: #918861">
+          Access to a shared workspace where members can choose any available
+          desk.
+        </h6>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-center gap-4">
+        <div
+          class="card shadow-sm"
+          style="width: 18rem; border: none; border-radius: 15px"
+        >
+          <div class="card-body text-center d-flex flex-column">
+            <h5 class="card-title fw-bold">Hot Desk Membership</h5>
+            <h6 class="card-subtitle mb-4 text-muted small">
+              Access to a shared workspace where members can choose any
+              available desk.
+            </h6>
+
+            <div class="my-4">
+              <p class="mb-1 fw-bold">Access Hours:</p>
+              <p class="text-secondary">Monday to Friday, 9 AM - 5 PM</p>
+            </div>
+
+            <div class="text-start mb-4">
+              <p class="mb-1">✔️ High-speed Wi-Fi</p>
+              <p class="mb-1">✔️ Communal areas</p>
+              <p class="mb-1">✔️ Printing services</p>
+              <p class="mb-1">✔️ Networking events</p>
+            </div>
+
+            <h5 class="mt-auto fw-bold" style="color: #f26522">
+              Price: $200/month
+            </h5>
+          </div>
+        </div>
+
+        <div
+          class="card shadow-sm"
+          style="width: 18rem; border: none; border-radius: 15px"
+        >
+          <div class="card-body text-center d-flex flex-column">
+            <h5 class="card-title fw-bold">Hot Desk Membership</h5>
+            <h6 class="card-subtitle mb-4 text-muted small">
+              Access to a shared workspace where members can choose any
+              available desk.
+            </h6>
+            <div class="my-4">
+              <p class="mb-1 fw-bold">Access Hours:</p>
+              <p class="text-secondary">Monday to Friday, 9 AM - 5 PM</p>
+            </div>
+            <div class="text-start mb-4">
+              <p class="mb-1">✔️ High-speed Wi-Fi</p>
+              <p class="mb-1">✔️ Communal areas</p>
+              <p class="mb-1">✔️ Printing services</p>
+              <p class="mb-1">✔️ Networking events</p>
+            </div>
+            <h5 class="mt-auto fw-bold" style="color: #f26522">
+              Price: $200/month
+            </h5>
+          </div>
+        </div>
+
+        <div
+          class="card shadow-sm"
+          style="width: 18rem; border: none; border-radius: 15px"
+        >
+          <div class="card-body text-center d-flex flex-column">
+            <h5 class="card-title fw-bold">Hot Desk Membership</h5>
+            <h6 class="card-subtitle mb-4 text-muted small">
+              Access to a shared workspace where members can choose any
+              available desk.
+            </h6>
+            <div class="my-4">
+              <p class="mb-1 fw-bold">Access Hours:</p>
+              <p class="text-secondary">Monday to Friday, 9 AM - 5 PM</p>
+            </div>
+            <div class="text-start mb-4">
+              <p class="mb-1">✔️ High-speed Wi-Fi</p>
+              <p class="mb-1">✔️ Communal areas</p>
+              <p class="mb-1">✔️ Printing services</p>
+              <p class="mb-1">✔️ Networking events</p>
+            </div>
+            <h5 class="mt-auto fw-bold" style="color: #f26522">
+              Price: $200/month
+            </h5>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2
+        style="color: #f26522; display: flex; justify-content: center"
+        class="fw-bolder pt-5 pb-5"
+      >
+        Gallery
+      </h2>
+      <div class="tite d-flex justify-content-center align-items-center">
+        <img
+          class="img"
+          src="./de4aa6aa5f9dd7b490e7b627e147bd50ba024f1e.jpg"
+          alt=""
+        />
+        <img
+          class="img"
+          src="./403daa3b684214ad3fb78f71d0749a9d5e6bf926.jpg"
+          alt=""
+        />
+        <img
+          class="img"
+          src="./756fd18e9d4b537b3914c9bc90a2499a093f4e19.jpg"
+          alt=""
+        />
+      </div>
+    </section>
+
+    <section>
+      <div
+        class="pt-5 pb-5"
+        style="display: flex; justify-content: center; gap: 90px"
+      >
+        <div>
+          <img
+            src="./0ca5557bf606b78cba9f4a4783837df019dda83d (16).jpg"
+            max-width="555px"
+            height="490px"
+            alt="not"
+            class="plurr"
+          />
+        </div>
+        <div>
+          <h4 style="color: #f26522" class="titel">About Us</h4>
+          <div>
+            <h4 style="color: #f26522">Mission Statement:</h4>
+            <h6 style="color: #918861">
+              Norem ipsum dolor sit amet, consectetur adipiscing elit. <br />
+              Nunc vulputate libero et velit interdum, ac aliquet odio <br />
+              mattis.
+            </h6>
+          </div>
+          <div>
+            <h4 style="color: #f26522">Story/Background:</h4>
+            <h6 style="color: #918861">
+              Norem ipsum dolor sit amet, consectetur adipiscing elit. <br />
+              Nunc vulputate libero et velit interdum, ac aliquet odio <br />
+              mattis.
+            </h6>
+          </div>
+          <div class="pb">
+            <h4 style="color: #f26522">Mission Statement:</h4>
+            <h6 style="color: #918861">
+              Norem ipsum dolor sit amet, consectetur adipiscing elit. <br />
+              Nunc vulputate libero et velit interdum, ac aliquet odio <br />
+              mattis.
+            </h6>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section">
+      <h2 class="section-title">Our Clients Reviews</h2>
+      <div class="reviews-container">
+        <div class="review-card">
+          <h3>Yasmin Harry</h3>
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star">⭐⭐⭐⭐⭐</i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+          </div>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc
+            vulputate libero et velit interdum, ac aliquet odio mattis.
+          </p>
+        </div>
+
+        <div class="review-card">
+          <h3>Hassan M.</h3>
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star">⭐⭐⭐⭐⭐</i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+          </div>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc
+            vulputate libero et velit interdum, ac aliquet odio mattis.
+          </p>
+        </div>
+
+        <div class="review-card">
+          <h3>Zeina Osama</h3>
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star">⭐⭐⭐⭐⭐</i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+          </div>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc
+            vulputate libero et velit interdum, ac aliquet odio mattis.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Address</h4>
+          <p>158 Green Terrace<br />Cairo, Egypt</p>
+        </div>
+
+        <div class="footer-col center-col">
+          <h2 class="footer-logo">CreatiVibe</h2>
+          <div class="stars gold">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+          </div>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <p>T. 01174548355</p>
+          <p>M. contact@Creativibe.com</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

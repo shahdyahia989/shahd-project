@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omnifood — Never cook again!</title>
+    <link
+      rel="stylesheet"
+      href="./bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      .imge {
+        max-width: 150px;
+        padding-left: 10px;
+        padding-top: 20px;
+      }
+      .roun {
+        font-size: 20px;
+        display: flex;
+        gap: 30px;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      .boko {
+        background-color: rgb(255, 233, 222);
+      }
+      .explan {
+        display: flex;
+        gap: 50px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .liner {
+        background-image: radial-gradient(circle, #f6b387 30%, #ffeada 70%);
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: -1;
+      }
+      .linerr {
+        background-image: radial-gradient(circle, #f6b387 30%, #ffeada 70%);
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-5%, -50%);
+        z-index: -1;
+      }
+      .diet-list {
+        list-style: none;
+        padding: 0;
+      }
+      .diet-list li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        font-size: 18px;
+        color: #444;
+      }
+      .diet-list li::before {
+        content: "";
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        margin-right: 15px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2.5' stroke='%23f37021'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M4.5 12.75l6 6 9-13.5' /%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-size: contain;
+      }
+      .testimonial-img {
+        height: 80px;
+      }
+
+      .bg-light-orange {
+        background-color: #fdf2e9; /* لون الخلفية الهادي اللي في الصورة */
+      }
+
+      .subheading {
+        color: #cf711f;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.75px;
+      }
+
+      .heading-secondary {
+        font-size: 4.4rem;
+        line-height: 1.2;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 6.4rem;
+      }
+      .testimonial-img {
+        width: 64px;
+        height: 64px;
+      }
+
+      .testimonial-text {
+        font-size: 18px;
+        line-height: 1.8;
+        color: #555;
+      }
+
+      .testimonial-name {
+        color: #777;
+        font-size: 16px;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .gallery-item img {
+        display: block;
+        width: 100%;
+        transition: all 0.4s;
+      }
+
+      .gallery-item img:hover {
+        transform: scale(1.1);
+      }
+      .lop {
+        font-size: 20px;
+      }
+      .foote {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        align-items: center;
+      }
+      .imgfotter {
+        width: 90px;
+        height: 20px;
+      }
+      .icon {
+        color: #777;
+        background-color: #cf711f;
+      }
+      .imge {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+      .pope {
+        background-color: rgb(241, 218, 216);
+        width: auto;
+      }
+      .conteet {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .pricing-section {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        padding: 50px;
+        font-family: sans-serif;
+      }
+
+      .pricing-card {
+        border: 2px solid #fdf2e9;
+        border-radius: 12px;
+        padding: 40px;
+        width: 350px;
+        text-align: center;
+      }
+
+      .complete-card {
+        background-color: #fdf2e9;
+        position: relative;
+      }
+
+      .plan-name {
+        color: #cf711f;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.75px;
+        margin-bottom: 20px;
+      }
+
+      .plan-price {
+        font-size: 60px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .plan-price span {
+        font-size: 24px;
+        margin-right: 5px;
+      }
+
+      .plan-text {
+        color: #555;
+        margin-bottom: 30px;
+      }
+
+      .features-list {
+        list-style: none;
+        text-align: left;
+        margin-bottom: 30px;
+      }
+
+      .features-list li {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .btn-pricing {
+        background-color: #e67e22;
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .best-value {
+        position: absolute;
+        top: 20px;
+        right: -30px;
+        background-color: #ffd43b;
+        padding: 5px 30px;
+        transform: rotate(45deg);
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .cta-container {
+        display: grid;
+        /* تقسيم الكونتينر لعمودين: واحد كبير للكلام وواحد للصورة */
+        grid-template-columns: 2fr 1fr;
+        background-color: #e67e22; /* اللون البرتقالي الأساسي */
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15);
+        border-radius: 11px;
+        overflow: hidden; /* عشان الصورة متبوظش تدوير الحواف */
+        max-width: 1200px;
+        margin: 50px auto;
+      }
+
+      .cta-text-box {
+        padding: 48px 64px 64px 64px;
+        color: #45260a; /* لون بني غامق للخط */
+      }
+
+      .heading-secondary {
+        font-size: 44px;
+        line-height: 1.2;
+        margin-bottom: 32px;
+      }
+
+      .cta-description {
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 48px;
+      }
+
+      /* تنسيق الفورم */
+      .cta-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* عمل المدخلات جنب بعض */
+        column-gap: 32px;
+        row-gap: 24px;
+      }
+
+      .cta-form label {
+        display: block;
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 12px;
+      }
+
+      .cta-form input,
+      .cta-form select {
+        width: 100%;
+        padding: 12px;
+        font-size: 18px;
+        border: none;
+        background-color: #fdf2e9;
+        border-radius: 9px;
+        color: inherit;
+      }
+
+      /* تنسيق الزرار */
+      .btn-form {
+        background-color: #45260a;
+        color: #fdf2e9;
+        border: none;
+        padding: 12px;
+        font-size: 20px;
+        font-weight: 600;
+        border-radius: 9px;
+        cursor: pointer;
+        align-self: end; /* يخلي الزرار متوازي مع المدخلات */
+        transition: all 0.3s;
+      }
+
+      .btn-form:hover {
+        background-color: #fff;
+        color: #555;
+      }
+
+      /* تنسيق الصورة */
+      .cta-img-box {
+        background-image:
+          linear-gradient(rgba(230, 126, 34, 0.35), rgba(230, 126, 34, 0.35)),
+          url("./OIP.webp"); /* حطي رابط صورتك هنا */
+        background-size: cover;
+        background-position: center;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="boko pb-5">
+      <div class="container-fluid py-4 px-5">
+        <div
+          class="d-flex justify-content-between align-items-center flex-wrap"
+        >
+          <img class="imge img-fluid" src="./omnifood-logo.png" alt="logo" />
+          <div class="roun d-flex gap-4 flex-wrap mt-3 mt-lg-0">
+            <p class="mb-0">How it works</p>
+            <p class="mb-0">meals</p>
+            <p class="mb-0">testimonals</p>
+            <p class="mb-0">pricing</p>
+            <button class="btn btn-warning btn-lg px-4 fw-bold">
+              Try for free
+            </button>
+          </div>
+        </div>
+
+        <div class="row pt-5 align-items-center">
+          <div class="col-lg-6 text-start">
+            <h1 class="fw-bolder display-3 mb-4">
+              A healthy meal delivered to your door, every single day
+            </h1>
+            <p class="fs-4 mb-5 text-secondary">
+              The smart 365-days-per-year food subscription that will make you
+              eat healthy again. Tailored to your personal tastes and
+              nutritional needs.
+            </p>
+            <div class="d-flex gap-3 mb-4">
+              <button
+                class="btn btn-warning btn-lg px-4 py-3 fw-bold text-white"
+              >
+                Start eating well
+              </button>
+              <button class="btn btn-light btn-lg px-4 py-3 fw-bold">
+                Learn more
+              </button>
+            </div>
+            <p class="fs-5 fw-bold">250,000+ meals delivered last year!</p>
+          </div>
+          <div class="col-lg-6 mt-5 mt-lg-0">
+            <img class="img-fluid" src="./hero.webp" alt="hero image" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container text-center py-5">
+      <p class="text-secondary fw-bold mb-4">AS FEATURED IN</p>
+      <div class="explan fs-5 fw-bold text-secondary opacity-50">
+        <span>Techcrunch</span>
+        <span>Business Insider</span>
+        <span>The New York Times</span>
+        <span>Forbes</span>
+        <span>USA Today</span>
+      </div>
+    </section>
+
+    <section class="container py-5">
+      <div class="mb-5">
+        <p class="text-warning fw-bold fs-5">HOW IT WORKS</p>
+        <h2 class="fw-bold display-5">
+          Your daily dose of health in 3 simple steps
+        </h2>
+      </div>
+
+      <div class="row align-items-center mb-5 py-5">
+        <div class="col-md-6">
+          <h3
+            class="text-light display-1 fw-bold opacity-50 text-warning-emphasis"
+          >
+            01
+          </h3>
+          <h3 class="fw-bold mb-3">Tell us what you like (and what not)</h3>
+          <p class="fs-5 text-muted">
+            Never again waste time thinking about what to eat! Omnifood AI will
+            create a 100% personalized weekly meal plan just for you. It makes
+            sure you get all the nutrients and vitamins you need, no matter what
+            diet you follow!
+          </p>
+        </div>
+        <div class="col-md-6 text-center position-relative">
+          <img
+            src="./app-screen-1.png"
+            style="width: 250px; position: relative; z-index: 1"
+            alt="app screen"
+          />
+          <div class="liner"></div>
+        </div>
+      </div>
+
+      <div class="row align-items-center mb-5 py-5">
+        <div class="col-md-6 text-center position-relative">
+          <img
+            src="./app-screen-2.png"
+            style="width: 250px; position: relative; z-index: 1"
+            alt="app screen"
+          />
+          <div class="liner"></div>
+        </div>
+        <div class="col-md-6">
+          <h3
+            class="text-light display-1 fw-bold opacity-50 text-warning-emphasis"
+          >
+            02
+          </h3>
+          <h3 class="fw-bold mb-3">Approve your weekly meal plan</h3>
+          <p class="fs-5 text-muted">
+            Once per week, approve the meal plan generated for you by Omnifood
+            AI. You can change ingredients, swap entire meals, or even add your
+            own recipes.
+          </p>
+        </div>
+      </div>
+
+      <div class="row align-items-center mb-5 py-5">
+        <div class="col-md-6">
+          <h3
+            class="text-light display-1 fw-bold opacity-50 text-warning-emphasis"
+          >
+            03
+          </h3>
+          <h3 class="fw-bold mb-3">Receive meals at convenient time</h3>
+          <p class="fs-5 text-muted">
+            Best chefs in town will cook your selected meal every day, and we
+            will deliver it to your door whenever works best for you. You can
+            change delivery schedule and address daily!
+          </p>
+        </div>
+        <div class="col-md-6 text-center position-relative">
+          <img
+            src="./app-screen-1.png"
+            style="width: 250px; position: relative; z-index: 1"
+            alt="app screen"
+          />
+          <div class="liner"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container py-5">
+      <div class="row g-4 justify-content-center"></div>
+    </section>
+
+    <section class="d-flex pt-5 justify-content-sm-evenly align-items-center">
+      <div
+        class="card shadow-sm"
+        style="max-width: 400px; border-radius: 20px; overflow: hidden"
+      >
+        <img src="./meal-1.jpg" class="card-img-top" alt="Japanese Gyozas" />
+
+        <div class="card-body">
+          <span class="badge rounded-pill text-bg-success mb-2"
+            >VEGETARIAN</span
+          >
+
+          <h5 class="card-title fw-bold">Japanese Gyozas</h5>
+
+          <div class="card-text mt-3">
+            <div class="d-flex align-items-center mb-2">
+              <span class="me-2 text-warning">🔥</span> 650 calories
+            </div>
+            <div class="d-flex align-items-center mb-2">
+              <span class="me-2 text-primary">🍴</span> NutriScore ® 74
+            </div>
+            <div class="d-flex align-items-center">
+              <span class="me-2 text-danger">⭐</span> 4.9 rating (537)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="card shadow-sm"
+        style="max-width: 400px; border-radius: 20px; overflow: hidden"
+      >
+        <img src="./meal-2.jpg" class="card-img-top" alt="Japanese Gyozas" />
+
+        <div class="card-body">
+          <span class="badge rounded-pill text-bg-success mb-2"
+            >VEGETARIAN</span
+          >
+
+          <h5 class="card-title fw-bold">Japanese Gyozas</h5>
+
+          <div class="card-text mt-3">
+            <div class="d-flex align-items-center mb-2">
+              <span class="me-2 text-warning">🔥</span> 650 calories
+            </div>
+            <div class="d-flex align-items-center mb-2">
+              <span class="me-2 text-primary">🍴</span> NutriScore ® 74
+            </div>
+            <div class="d-flex align-items-center">
+              <span class="me-2 text-danger">⭐</span> 4.9 rating (537)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="diet-container ps-5 d-flex flex-column justify-content-center"
+      >
+        <h1>Works with any diet:</h1>
+
+        <ul class="diet-list ps-5">
+          <li><span>Vegetarian</span></li>
+          <li><span>Vegan</span></li>
+          <li><span>Pescatarian</span></li>
+          <li><span>Gluten-free</span></li>
+          <li><span>Lactose-free</span></li>
+          <li><span>Keto</span></li>
+          <li><span>Paleo</span></li>
+          <li><span>Low FODMAP</span></li>
+          <li><span>Kid-friendly</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-testimonials container-fluid p-0" id="testimonials">
+      <div class="row g-0 align-items-center">
+        <div>
+          <p
+            class="lop justify-content-center d-flex fw-bolder pt-5 pb-5 text-warning"
+          >
+            <u>see all recipes</u>
+          </p>
+        </div>
+
+        <div class="col-lg-7 p-5 bg-light-orange">
+          <span class="subheading pt-5 d-block mb-3">Testimonials</span>
+          <h2 class="heading-secondary pt-5 mb-5">
+            Once you try it, you can't go back
+          </h2>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <figure class="testimonial">
+                <img
+                  class="testimonial-img rounded-circle mb-3"
+                  alt="Dave"
+                  src="./dave (1).jpg"
+                />
+                <blockquote class="testimonial-text mb-2">
+                  Inexpensive, healthy and great-tasting meals, without even
+                  having to order manually! It feels truly magical.
+                </blockquote>
+                <p class="testimonial-name">— Dave Bryson</p>
+              </figure>
+            </div>
+
+            <div class="col-md-6">
+              <figure class="testimonial">
+                <img
+                  class="testimonial-img rounded-circle mb-3"
+                  alt="Ben"
+                  src="./ben (1).jpg"
+                />
+                <blockquote class="testimonial-text mb-2">
+                  The AI algorithm is crazy good, it chooses the right meals for
+                  me every time. It's amazing not to worry about food anymore!
+                </blockquote>
+                <p class="testimonial-name">— Ben Hadley</p>
+              </figure>
+            </div>
+
+            <div class="col-md-6">
+              <figure class="testimonial">
+                <img
+                  class="testimonial-img rounded-circle mb-3"
+                  alt="Steve"
+                  src="./steve.jpg"
+                />
+                <blockquote class="testimonial-text mb-2">
+                  Omnifood is a life saver! I just started a company, so there's
+                  no time for cooking. I couldn't live without my daily meals
+                  now!
+                </blockquote>
+                <p class="testimonial-name">— Steve Miller</p>
+              </figure>
+            </div>
+
+            <div class="col-md-6">
+              <figure class="testimonial">
+                <img
+                  class="testimonial-img rounded-circle mb-3"
+                  alt="Hannah"
+                  src="./hannah.jpg"
+                />
+                <blockquote class="testimonial-text mb-2">
+                  I got Omnifood for the whole family, and it frees up so much
+                  time! Plus, everything is organic and vegan and without
+                  plastic.
+                </blockquote>
+                <p class="testimonial-name">— Hannah Smith</p>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5 p-3">
+          <div class="gallery-grid">
+            <figure class="gallery-item">
+              <img src="./gallery-1.jpg" alt="food" />
+            </figure>
+            <figure class="gallery-item">
+              <img src="./gallery-2.jpg" alt="food" />
+            </figure>
+            <figure class="gallery-item">
+              <img src="./gallery-3.jpg" alt="food" />
+            </figure>
+            <figure class="gallery-item">
+              <img src="./gallery-4.jpg" alt="food" />
+            </figure>
+            <figure class="gallery-item">
+              <img src="./gallery-5.jpg" alt="food" />
+            </figure>
+            <figure class="gallery-item">
+              <img src="./gallery-6.jpg" alt="food" />
+            </figure>
+            <figure class="gallery-item">
+              <img src="./gallery-7.jpg" alt="food" />
+            </figure>
+            <figure class="gallery-item">
+              <img src="./gallery-8.jpg" alt="food" />
+            </figure>
+            <figure class="gallery-item">
+              <img src="./gallery-9.jpg" alt="food" />
+            </figure>
+            <figure class="gallery-item">
+              <img src="./gallery-10.jpg" alt="food" />
+            </figure>
+            <figure class="gallery-item">
+              <img src="./gallery-11.jpg" alt="food" />
+            </figure>
+            <figure class="gallery-item">
+              <img src="./gallery-12.jpg" alt="food" />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pricing-section">
+      <div class="pricing-card">
+        <p class="plan-name">Starter</p>
+        <p class="plan-price"><span>$</span>399</p>
+        <p class="plan-text">per month. That's just $13 per meal!</p>
+        <ul class="features-list">
+          <li>✅ 1 meal per day</li>
+          <li>✅ Order from 11am to 9pm</li>
+          <li>✅ Delivery is free</li>
+          <li>❌</li>
+        </ul>
+        <button class="btn-pricing">Start eating well</button>
+      </div>
+
+      <div class="pricing-card complete-card">
+        <!-- <div class="best-value">BEST VALUE</div> -->
+        <p class="plan-name">Complete</p>
+        <p class="plan-price"><span>$</span>649</p>
+        <p class="plan-text">per month. That's just $11 per meal!</p>
+        <ul class="features-list">
+          <li>✅ 2 meals per day</li>
+          <li>✅ Order 24/7</li>
+          <li>✅ Delivery is free</li>
+          <li>✅ Get access to latest recipes</li>
+        </ul>
+        <button class="btn-pricing">Start eating well</button>
+      </div>
+    </div>
+
+    <section class="container py-5 mt-5">
+      <div class="row g-5">
+        <div class="col-md-3">
+          <div class="feature-icon-box mb-4">
+            <ion-icon name="infinite-outline"></ion-icon>
+          </div>
+          <h3 class="fw-bold fs-4 mb-3">Never cook again!</h3>
+          <p class="text-secondary fs-5">
+            Our subscriptions cover 365 days per year, even including major
+            holidays.
+          </p>
+        </div>
+
+        <div class="col-md-3">
+          <div class="feature-icon-box mb-4">
+            <ion-icon name="nutrition-outline"></ion-icon>
+          </div>
+          <h3 class="fw-bold fs-4 mb-3">Local and organic</h3>
+          <p class="text-secondary fs-5">
+            Our cooks only use local, fresh, and organic products to prepare
+            your meals.
+          </p>
+        </div>
+
+        <div class="col-md-3">
+          <div class="feature-icon-box mb-4">
+            <ion-icon name="leaf-outline"></ion-icon>
+          </div>
+          <h3 class="fw-bold fs-4 mb-3">No waste</h3>
+          <p class="text-secondary fs-5">
+            All our partners only use reusable containers to package all your
+            meals.
+          </p>
+        </div>
+
+        <div class="col-md-3">
+          <div class="feature-icon-box mb-4">
+            <ion-icon name="pause-outline"></ion-icon>
+          </div>
+          <h3 class="fw-bold fs-4 mb-3">Pause anytime</h3>
+          <p class="text-secondary fs-5">
+            Going on vacation? Just pause your subscription, and we refund
+            unused days.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-container">
+      <div class="cta-text-box">
+        <h2 class="heading-secondary">Get your first meal for free!</h2>
+        <p class="cta-description">
+          Healthy, tasty and hassle-free meals are waiting for you. Start eating
+          well today. You can cancel or pause anytime. And the first meal is on
+          us!
+        </p>
+
+        <form class="cta-form" action="#">
+          <div>
+            <label for="full-name">Full Name</label>
+            <input
+              id="full-name"
+              type="text"
+              placeholder="John Smith"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="email">Email address</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="me@example.com"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="select-where">Where did you hear from us?</label>
+            <select id="select-where" required>
+              <option value="">Please choose one option:</option>
+              <option value="friends">Friends and family</option>
+              <option value="youtube">YouTube video</option>
+              <option value="ad">Facebook ad</option>
+            </select>
+          </div>
+
+          <button class="btn-form">Sign up now</button>
+        </form>
+      </div>
+
+      <div
+        class="cta-img-box"
+        role="img"
+        aria-label="Woman enjoying food"
+      ></div>
+    </div>
+    <footer class="foote">
+      <div>
+        <div class="imge">
+          <img src="./omnifood-logo (1).png" class="imgfotter" alt="" />
+          <div class="icon">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-solid fa-camera"></i>
+            <i class="fa-brands fa-github"></i>
+          </div>
+        </div>
+        <div>
+          <p>
+            Copyright © 2026 by <br />
+            Omnifood, Inc. All rights <br />
+            reserved.
+          </p>
+        </div>
+      </div>
+      <div>
+        <h6>Contact us</h6>
+        <p>
+          623 Harrison St., 2nd <br />
+          Floor, San Francisco,<br />
+          CA 94107
+        </p>
+        <p>415-201-6370</p>
+        <p>hello@omnifood.com</p>
+      </div>
+      <div>
+        <h6>Account</h6>
+        <p>create account</p>
+        <p>sign in</p>
+        <p>ios app</p>
+        <p>android app</p>
+      </div>
+      <div>
+        <h6>Company</h6>
+        <p>about omnifood</p>
+        <p>for business</p>
+        <p>cooking partners</p>
+        <p>careers</p>
+      </div>
+      <div>
+        <h6>Resources</h6>
+        <p>recipe directory</p>
+        <p>help center</p>
+        <p>privacy&terms</p>
+      </div>
+    </footer>
+  </body>
+</html>
